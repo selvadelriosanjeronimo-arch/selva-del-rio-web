@@ -101,10 +101,13 @@
   /* planes especiales */
   .pe{background:var(--crema)}
   #pe-subtitulo{color:var(--gris);margin:12px 0 0;font-size:17px}
-  .pe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-top:40px}
+  .pe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,360px));gap:26px;margin-top:40px;justify-content:center}
   .pe-card{background:#fff;border:1px solid var(--linea);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(18,55,38,.06)}
-  .pe-img{width:100%;height:190px;object-fit:cover}
-  .pe-emoji{height:150px;display:flex;align-items:center;justify-content:center;font-size:54px;background:var(--crema2)}
+  .pe-media{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--crema2);cursor:pointer}
+  .pe-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+  .pe-img.on{opacity:1}
+  .pe-count{position:absolute;right:10px;bottom:10px;background:rgba(18,55,38,.8);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;display:flex;align-items:center;gap:4px;pointer-events:none}
+  .pe-emoji{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:54px;background:var(--crema2)}
   .pe-body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
   .pe-nombre{font-size:24px;margin:0}
   .pe-desc{font-size:14px;color:var(--gris);margin:8px 0 14px;flex:1}
@@ -345,7 +348,7 @@
       <div class="eyebrow">Galería</div>
       <h2 class="lead" data-c="galeria.titulo">Naturaleza en cada detalle.</h2>
     </div>
-    <div class="gal-grid">
+    <div class="gal-grid" id="galeria-fila">
       <figure class="big"><img data-c="galeria.fotos.0.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt=""></figure>
       <figure><img data-c="galeria.fotos.1.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt=""></figure>
       <figure class="tall"><img data-c="galeria.fotos.2.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt=""></figure>
@@ -458,7 +461,7 @@ function fill(d){
 }
 
 /* ===== v2: carruseles, lightbox, planes especiales ===== */
-var _heroTimer=null,_heroVidWatch=null,_roomTimers=[],_diaTimer=null;
+var _heroTimer=null,_heroVidWatch=null,_roomTimers=[],_diaTimer=null,_evTimer=null,_peTimers=[];
 function _imgs(arr,fb){ return (arr&&arr.length)?arr.slice():(fb?[fb]:[]); }
 function _gp(o,p){ return p.split('.').reduce(function(a,k){ return a==null?undefined:a[k]; },o); }
 /* Portada: reproduce el video y luego van pasando las fotos, en bucle */
@@ -578,13 +581,24 @@ function renderPlanes(pe,wa){
   if(pe.titulo) document.getElementById('pe-titulo').textContent=pe.titulo;
   var sub=document.getElementById('pe-subtitulo');
   if(pe.subtitulo){ sub.textContent=pe.subtitulo; sub.style.display='block'; } else { sub.style.display='none'; }
-  document.getElementById('pe-grid').innerHTML=items.map(function(it){
-    var img=it.foto?'<img class="pe-img" src="'+it.foto+'" alt="">':'<div class="pe-emoji">\uD83C\uDF89</div>';
+  document.getElementById('pe-grid').innerHTML=items.map(function(it,idx){
+    var fotos=_imgs(it.fotos, it.foto);
+    var media=fotos.length
+      ? '<div class="pe-media" data-plan="'+idx+'">'+fotos.map(function(u,i){return '<img class="pe-img'+(i===0?' on':'')+'" src="'+u+'" alt="">';}).join('')+(fotos.length>1?'<div class="pe-count">\uD83D\uDCF7 '+fotos.length+'</div>':'')+'</div>'
+      : '<div class="pe-emoji">\uD83C\uDF89</div>';
     var precio=(it.precio&&Number(it.precio)>0)?'<div class="pe-precio">$'+Number(it.precio).toLocaleString("es-CO")+'</div>':'';
     var msg=encodeURIComponent('Hola, quiero informacion del plan especial: '+(it.nombre||''));
-    return '<div class="pe-card">'+img+'<div class="pe-body"><h3 class="pe-nombre">'+(it.nombre||'')+'</h3><p class="pe-desc">'+(it.descripcion||'')+'</p>'+precio+'<a class="pe-btn" href="https://wa.me/'+wa+'?text='+msg+'" target="_blank" rel="noopener">Consultar por WhatsApp</a></div></div>';
+    return '<div class="pe-card">'+media+'<div class="pe-body"><h3 class="pe-nombre">'+(it.nombre||'')+'</h3><p class="pe-desc">'+(it.descripcion||'')+'</p>'+precio+'<a class="pe-btn" href="https://wa.me/'+wa+'?text='+msg+'" target="_blank" rel="noopener">Consultar por WhatsApp</a></div></div>';
   }).join('');
   sec.style.display='block';
+  _peTimers.forEach(function(t){clearInterval(t);}); _peTimers=[];
+  items.forEach(function(it,idx){
+    var fotos=_imgs(it.fotos, it.foto); if(!fotos.length) return;
+    var m=document.querySelector('.pe-media[data-plan="'+idx+'"]'); if(!m) return;
+    var lbItems=fotos.map(function(u){ return {t:'img',src:u}; });
+    m.onclick=function(){ openLightbox(lbItems,0); };
+    if(fotos.length>1){ var imgs=m.querySelectorAll('.pe-img'); var ci=0; _peTimers.push(setInterval(function(){ imgs[ci].classList.remove('on'); ci=(ci+1)%imgs.length; imgs[ci].classList.add('on'); },4200+idx*600)); }
+  });
 }
 function diaCarousel(d){
   if(_diaTimer){ clearInterval(_diaTimer); _diaTimer=null; }
@@ -604,6 +618,38 @@ function diaCarousel(d){
   media.onclick=function(){ openLightbox(items,0); };
   if(fotos.length>1){ var idx=0; _diaTimer=setInterval(function(){ idx=(idx+1)%fotos.length; img.src=fotos[idx]; },4500); }
 }
+function eventosCarousel(d){
+  if(_evTimer){ clearInterval(_evTimer); _evTimer=null; }
+  var img=document.querySelector('[data-c="eventos.foto"]'); if(!img) return;
+  var ev=d.eventos||{}; var fotos=_imgs(ev.fotos, ev.foto); if(!fotos.length) return;
+  img.src=fotos[0];
+  var media=img.parentElement;
+  if(!media.classList.contains('room-media')){
+    media=document.createElement('div'); media.className='room-media';
+    img.parentNode.insertBefore(media,img); media.appendChild(img);
+    var ver=document.createElement('div'); ver.className='room-ver'; ver.innerHTML='<span>Ver fotos</span>'; media.appendChild(ver);
+    var badge=document.createElement('div'); badge.className='room-count'; media.appendChild(badge);
+  }
+  var badge=media.querySelector('.room-count');
+  badge.innerHTML='\uD83D\uDCF7 '+fotos.length; badge.style.display=fotos.length>1?'flex':'none';
+  var items=fotos.map(function(u){ return {t:'img',src:u}; });
+  media.onclick=function(){ openLightbox(items,0); };
+  if(fotos.length>1){ var idx=0; _evTimer=setInterval(function(){ idx=(idx+1)%fotos.length; img.src=fotos[idx]; },4500); }
+}
+function galeriaRender(d){
+  var grid=document.getElementById('galeria-fila'); if(!grid) return;
+  var g=(d.galeria&&d.galeria.fotos)||[];
+  var fotos=g.filter(function(x){ return x && x.foto; });
+  if(!fotos.length) return;
+  grid.innerHTML=fotos.map(function(x,i){
+    var cls=(i%6===0)?' class="big"':((i%6===3)?' class="tall"':'');
+    return '<figure'+cls+' data-gi="'+i+'" style="cursor:pointer"><img src="'+x.foto+'" alt="'+(x.texto||'')+'" loading="lazy"></figure>';
+  }).join('');
+  var items=fotos.map(function(x){ return {t:'img',src:x.foto}; });
+  grid.querySelectorAll('figure').forEach(function(f){
+    f.onclick=function(){ openLightbox(items, parseInt(f.getAttribute('data-gi'),10)||0); };
+  });
+}
 function applySectionVideos(d){
   document.querySelectorAll('[data-cv]').forEach(function(v){
     var val=_gp(d, v.getAttribute('data-cv'));
@@ -620,6 +666,8 @@ function enhanceV2(d){
   heroMedia(pv, _imgs(d.portada&&d.portada.fotos, d.portada&&d.portada.foto));
   roomsCarousel(d);
   diaCarousel(d);
+  eventosCarousel(d);
+  galeriaRender(d);
   applySectionVideos(d);
   renderPlanes(d.planes_especiales, wa);
 }
