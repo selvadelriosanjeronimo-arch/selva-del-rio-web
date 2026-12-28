@@ -663,7 +663,9 @@ function enhanceV2(d){
   wireLightbox();
   var wa=(d.contacto&&d.contacto.whatsapp)||'573016453385';
   var pv=(d.portada&&d.portada.video)||'';
-  heroMedia(pv, _imgs(d.portada&&d.portada.fotos, d.portada&&d.portada.foto));
+  var pf=_imgs(d.portada&&d.portada.fotos, d.portada&&d.portada.foto).filter(function(u){ return u && u.indexOf('data:')!==0; });
+  if(!pf.length) pf=['img/portada-quebrada.jpg','img/portada-piscina.jpg'];
+  heroMedia(pv, pf);
   roomsCarousel(d);
   diaCarousel(d);
   eventosCarousel(d);
