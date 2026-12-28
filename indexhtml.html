@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selva del Río · Hotel boutique en San Jerónimo</title>
+<meta name="description" content="Hotel boutique entre la naturaleza, a 30 minutos de Medellín. Río, piscinas, restaurante y descanso en San Jerónimo, Antioquia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+  :root{--verde-hondo:#123726;--verde:#1C4D34;--verde2:#2E7D4F;--hoja:#79A862;--crema:#F3F5EE;--crema2:#EBEEE0;--tinta:#17271F;--gris:#5A6B5F;--arena:#B8924A;--linea:#DCE3D7}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--tinta);background:var(--crema);line-height:1.65;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4.5vw,54px)}
+  .eyebrow{font-weight:600;letter-spacing:.24em;text-transform:uppercase;font-size:11.5px;color:var(--arena)}
+  .pad{padding:clamp(66px,10vw,128px) 0}
+  .lead{font-size:clamp(28px,4.6vw,48px);font-weight:600;line-height:1.05}
+  .muted{color:var(--gris)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;padding:14px 28px;border-radius:40px;transition:.2s;cursor:pointer}
+  .btn-solid{background:var(--verde-hondo);color:#fff}.btn-solid:hover{background:#0c2719}
+  .btn-cream{background:var(--crema);color:var(--verde-hondo)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.6);color:#fff}
+  .btn-line{border:1px solid var(--verde);color:var(--verde)}
+  /* topbar */
+  .top{background:var(--verde-hondo);color:#fff;font-size:13.5px}
+  .top .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px clamp(20px,4.5vw,54px)}
+  .top a{color:#fff}
+  @media(max-width:620px){.top .wrap a{display:none}}
+  /* nav */
+  .nav{position:absolute;top:34px;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4.5vw,54px);color:#fff}
+  .brand{font-family:'Cormorant Garamond',serif;font-size:25px;letter-spacing:.03em;line-height:1}
+  .brand small{display:block;font-size:9px;letter-spacing:.34em;text-transform:uppercase;opacity:.85;margin-top:3px;font-weight:600;font-family:'Hanken Grotesk',sans-serif}
+  .nav .links{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:500}
+  .nav .links a.res{border:1px solid rgba(255,255,255,.6);padding:9px 20px;border-radius:40px}
+  @media(max-width:860px){.nav .links a:not(.res){display:none}}
+  /* hero */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#123726}
+  .hero-bg,.hero-extra,.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero-veil{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(8,24,16,.78),rgba(8,24,16,.15) 55%,rgba(8,24,16,.35))}
+  .hero-inner{position:relative;z-index:3;width:100%;padding-bottom:clamp(56px,9vw,104px)}
+  .hero h1{font-size:clamp(54px,13vw,142px);letter-spacing:.005em;line-height:.92}
+  .hero .tag{margin-top:16px;max-width:520px;font-size:clamp(16px,2.1vw,20px);opacity:.95}
+  .hero .cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+  .hero .place{position:absolute;top:40px;right:clamp(20px,4.5vw,54px);z-index:3;writing-mode:vertical-rl;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.8}
+  /* intro */
+  .intro{background:var(--crema);text-align:center}
+  .intro .lead{max-width:900px;margin:14px auto 0}
+  .intro p{max-width:620px;margin:20px auto 0;font-size:17px}
+  .destacados{display:flex;justify-content:center;gap:clamp(24px,5vw,64px);flex-wrap:wrap;margin-top:40px}
+  .destacados .d b{font-family:'Cormorant Garamond',serif;font-size:42px;color:var(--verde2);display:block;line-height:1}
+  .destacados .d span{font-size:13px;color:var(--gris)}
+  /* section head */
+  .shead{max-width:640px;margin-bottom:42px}
+  .shead h2{margin-top:10px}
+  /* rooms */
+  .rooms{background:var(--verde-hondo);color:#fff}
+  .rooms .shead h2,.rooms .shead .eyebrow{color:#fff}.rooms .shead .eyebrow{color:#cfe3c6}
+  .rooms .shead p{color:#c9d6c7;margin-top:12px}
+  .room-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  @media(max-width:760px){.room-grid{grid-template-columns:1fr}}
+  .room{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden}
+  .room-img{width:100%;height:240px;object-fit:cover;display:block}
+  .room-b{padding:22px 24px 26px}
+  .room-b h3{font-size:27px;color:#fff}
+  .room-b .rdesc{font-size:14.5px;color:#c4d2c3;margin:8px 0 16px}
+  .tarifas{margin:0 0 18px}
+  .tarifas>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.14)}
+  .tarifas dt{color:#a9c7a0;font-size:14px}.tarifas dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+  .rnota{font-size:12.5px;color:#9ec096;margin:-6px 0 14px}
+  .btn-room{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:40px;font-weight:600;font-size:14px}
+  .btn-room:hover{background:rgba(255,255,255,.1)}
+  /* section video */
+  .svideo{text-align:center;margin-top:60px}
+  .svideo h3{font-size:clamp(24px,3vw,32px);margin-bottom:18px}
+  .svideo video{width:100%;max-width:340px;aspect-ratio:9/16;border-radius:14px;box-shadow:0 16px 44px rgba(0,0,0,.3);background:#000;object-fit:cover}
+  /* room media (inyectado) */
+  .room-media{position:relative;cursor:pointer;overflow:hidden}
+  .room-media .room-count{position:absolute;right:10px;bottom:10px;background:rgba(10,30,18,.8);color:#fff;font-size:12px;font-weight:600;padding:4px 9px;border-radius:20px;display:flex;align-items:center;gap:5px;pointer-events:none}
+  .room-media .room-ver{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;background:rgba(10,30,18,.28)}
+  .room-media:hover .room-ver{opacity:1}
+  .room-media .room-ver span{background:#fff;color:var(--verde);font-weight:600;font-size:13px;padding:8px 16px;border-radius:40px}
+  /* dia de sol */
+  .dia{background:var(--crema2)}
+  .dia .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,72px);align-items:center}
+  @media(max-width:820px){.dia .grid{grid-template-columns:1fr}}
+  .dia .dimg{border-radius:16px;overflow:hidden}
+  .dia .dimg img{width:100%;height:clamp(300px,42vw,480px);object-fit:cover}
+  .serv{list-style:none;padding:0;margin:20px 0 0;columns:2;column-gap:28px}
+  .serv li{padding:9px 0;border-top:1px solid var(--linea);font-size:14.5px;break-inside:avoid}
+  .planes-dia{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+  @media(max-width:760px){.planes-dia{grid-template-columns:1fr}}
+  .pd{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:20px}
+  .pd h4{margin:0 0 4px;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600}
+  .pd .inc{font-size:13.5px;color:var(--gris);min-height:38px}
+  .pd .row{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--linea);font-size:13.5px}
+  .pd .row b{font-variant-numeric:tabular-nums}
+  /* planes especiales */
+  .pe{background:var(--crema)}
+  #pe-subtitulo{color:var(--gris);margin:12px 0 0;font-size:17px}
+  .pe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;margin-top:40px}
+  .pe-card{background:#fff;border:1px solid var(--linea);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(18,55,38,.06)}
+  .pe-img{width:100%;height:190px;object-fit:cover}
+  .pe-emoji{height:150px;display:flex;align-items:center;justify-content:center;font-size:54px;background:var(--crema2)}
+  .pe-body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+  .pe-nombre{font-size:24px;margin:0}
+  .pe-desc{font-size:14px;color:var(--gris);margin:8px 0 14px;flex:1}
+  .pe-precio{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--verde2);margin-bottom:14px}
+  .pe-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--verde-hondo);color:#fff;border-radius:40px;font-weight:600;font-size:14px}
+  /* promos */
+  .promo{background:var(--verde);color:#fff}
+  .promo .shead h2,.promo .shead .eyebrow{color:#fff}.promo .shead .eyebrow{color:#d4e5ca}
+  .promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:700px){.promo-grid{grid-template-columns:1fr}}
+  .promo-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:26px}
+  .promo-card h3{font-size:26px;color:#fff}.promo-card p{color:#cfe0ca;margin:8px 0 0}
+  /* galeria */
+  .gal{background:var(--crema2)}
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px;margin-top:40px}
+  @media(max-width:820px){.gal-grid{grid-template-columns:repeat(2,1fr)}}
+  .gal-grid figure{margin:0;border-radius:12px;overflow:hidden;position:relative}
+  .gal-grid img{width:100%;height:100%;object-fit:cover}
+  .gal-grid .big{grid-column:span 2;grid-row:span 2}
+  .gal-grid .tall{grid-row:span 2}
+  /* eventos */
+  .ev{background:var(--crema)}
+  .ev .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,72px);align-items:center}
+  @media(max-width:820px){.ev .grid{grid-template-columns:1fr}}
+  .ev .eimg{border-radius:16px;overflow:hidden}.ev .eimg img{width:100%;height:clamp(280px,40vw,440px);object-fit:cover}
+  /* faq */
+  .faq{background:var(--verde-hondo);color:#fff}
+  .faq .shead h2,.faq .shead .eyebrow{color:#fff}.faq .shead .eyebrow{color:#cfe3c6}
+  .faq details{border-top:1px solid rgba(255,255,255,.16);padding:18px 0}
+  .faq summary{cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:21px;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq p{color:#c9d6c7;margin:10px 0 0;font-size:15px}
+  /* llegar */
+  .lleg{background:var(--crema)}
+  .lleg .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,72px);align-items:center}
+  @media(max-width:820px){.lleg .grid{grid-template-columns:1fr}}
+  .irow{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--linea);font-size:15px}
+  .irow b{min-width:120px;color:var(--verde)}
+  .mapbox{aspect-ratio:4/3;border-radius:16px;background:linear-gradient(145deg,#1f4a35,#2f6845 60%,#79a862);display:flex;align-items:flex-end;color:#fff;text-decoration:none}
+  .mapbox span{padding:16px 18px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+  /* footer */
+  footer{background:var(--verde-hondo);color:#bcccba;padding:50px 0 60px;font-size:14px}
+  footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+  @media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+  footer .brand{color:#fff;margin-bottom:12px}
+  footer a{color:#dfe8dc;display:block;padding:5px 0}
+  /* lightbox */
+  .lb-overlay{position:fixed;inset:0;background:rgba(8,20,14,.94);z-index:60;display:none;align-items:center;justify-content:center}
+  .lb-overlay.open{display:flex}
+  .lb-img{max-width:92vw;max-height:82vh;object-fit:contain;border-radius:6px;user-select:none}
+  .lb-close{position:absolute;top:18px;right:20px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);border:none;color:#fff;font-size:22px;cursor:pointer}
+  .lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.14);border:none;color:#fff;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .lb-btn:hover{background:rgba(255,255,255,.28)}
+  .lb-prev{left:16px}.lb-next{right:16px}
+  .lb-dots{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:7px}
+  .lb-dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.4)}
+  .lb-dot.act{background:#fff;width:22px;border-radius:5px}
+  @media(max-width:600px){.lb-btn{width:42px;height:42px;font-size:22px}}
+  /* wa float */
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+  .wa-float svg{width:30px;height:30px;fill:#fff}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap"><span data-c="contacto.ubicacion_barra">San Jerónimo, Antioquia</span><a href="tel:+573016453385" data-c="contacto.telefono1" data-tel data-prefix="Reservas: ">Reservas: +57 301 645 3385</a></div></div>
+
+<nav class="nav">
+  <div class="brand">Selva del Río<small>San Jerónimo</small></div>
+  <div class="links">
+    <a href="#habitaciones">Habitaciones</a>
+    <a href="#dia">Día de sol</a>
+    <a href="#galeria">Galería</a>
+    <a href="#llegar">Cómo llegar</a>
+    <a class="res" href="#" data-wa data-msg="Hola, quiero información de Selva del Río.">Reservar</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <img class="hero-bg" data-c="portada.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt="Selva del Río">
+  <div class="hero-veil"></div>
+  <div class="place">San Jerónimo · Antioquia</div>
+  <div class="hero-inner wrap">
+    <div class="eyebrow" style="color:#e9e1cc">Hotel boutique · Naturaleza</div>
+    <h1 data-c="portada.titulo">Selva del Río</h1>
+    <p class="tag" data-c="portada.subtitulo">Deja que la vida fluya sin prisa. Un refugio entre la naturaleza, a 30 minutos de Medellín.</p>
+    <div class="cta">
+      <a class="btn btn-cream" href="#habitaciones">Ver habitaciones</a>
+      <a class="btn btn-ghost" href="#" data-wa data-msg="Hola, quiero consultar disponibilidad en Selva del Río.">Reservar</a>
+    </div>
+  </div>
+</header>
+
+<section class="intro pad">
+  <div class="wrap">
+    <div class="eyebrow">Bienvenido</div>
+    <h2 class="lead" data-c="intro.frase">Un lugar para respirar hondo y volver a lo esencial.</h2>
+    <p class="muted">Entre árboles, el sonido del agua y el aire fresco, Selva del Río es un hotel boutique pensado para desconectarse. Naturaleza, calma y buena mesa, sin alejarte de la ciudad.</p>
+    <div class="destacados">
+      <div class="d"><b data-c="intro.destacados.0.numero">30'</b><span data-c="intro.destacados.0.texto">de Medellín</span></div>
+      <div class="d"><b data-c="intro.destacados.1.numero">10</b><span data-c="intro.destacados.1.texto">habitaciones</span></div>
+      <div class="d"><b data-c="intro.destacados.2.numero">2</b><span data-c="intro.destacados.2.texto">piscinas</span></div>
+      <div class="d"><b data-c="intro.destacados.3.numero">1</b><span data-c="intro.destacados.3.texto">restaurante</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="rooms pad" id="habitaciones">
+  <div class="wrap">
+    <div class="shead">
+      <div class="eyebrow">Habitaciones</div>
+      <h2 class="lead">Descanso rodeado de verde.</h2>
+      <p data-c="hospedaje.subtitulo">Cuatro tipos de habitación, según tu plan y tu grupo.</p>
+    </div>
+    <div class="room-grid">
+      <article class="room">
+        <img class="room-img" data-c="hospedaje.habitaciones.0.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt="">
+        <div class="room-b">
+          <h3 data-c="hospedaje.habitaciones.0.nombre">Doble Estándar</h3>
+          <p class="rdesc" data-c="hospedaje.habitaciones.0.descripcion">Cómoda y acogedora, ideal para parejas.</p>
+          <dl class="tarifas">
+            <div><dt>Lunes a viernes</dt><dd data-c="hospedaje.habitaciones.0.tarifas.lun_vie" data-money>$299.000</dd></div>
+            <div><dt>Sábado y domingo</dt><dd data-c="hospedaje.habitaciones.0.tarifas.sab_dom" data-money>$380.000</dd></div>
+            <div><dt>Temporada alta</dt><dd data-c="hospedaje.habitaciones.0.tarifas.temporada_alta" data-money>$420.000</dd></div>
+          </dl>
+          <div class="rnota">Tarifa por habitación.</div>
+          <a class="btn-room" href="#" data-wa data-msg="Hola, quiero consultar la habitación Doble Estándar en Selva del Río.">Consultar por WhatsApp</a>
+        </div>
+      </article>
+      <article class="room">
+        <img class="room-img" data-c="hospedaje.habitaciones.1.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt="">
+        <div class="room-b">
+          <h3 data-c="hospedaje.habitaciones.1.nombre">Premium con Jacuzzi</h3>
+          <p class="rdesc" data-c="hospedaje.habitaciones.1.descripcion">La experiencia más completa, con jacuzzi privado.</p>
+          <dl class="tarifas">
+            <div><dt>Lunes a viernes</dt><dd data-c="hospedaje.habitaciones.1.tarifas.lun_vie" data-money>$389.000</dd></div>
+            <div><dt>Sábado y domingo</dt><dd data-c="hospedaje.habitaciones.1.tarifas.sab_dom" data-money>$460.000</dd></div>
+            <div><dt>Temporada alta</dt><dd data-c="hospedaje.habitaciones.1.tarifas.temporada_alta" data-money>$520.000</dd></div>
+          </dl>
+          <div class="rnota">Tarifa por habitación.</div>
+          <a class="btn-room" href="#" data-wa data-msg="Hola, quiero consultar la habitación Premium con Jacuzzi en Selva del Río.">Consultar por WhatsApp</a>
+        </div>
+      </article>
+      <article class="room">
+        <img class="room-img" data-c="hospedaje.habitaciones.2.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt="">
+        <div class="room-b">
+          <h3 data-c="hospedaje.habitaciones.2.nombre">Múltiple</h3>
+          <p class="rdesc" data-c="hospedaje.habitaciones.2.descripcion">Más espacio, para familias y grupos.</p>
+          <dl class="tarifas">
+            <div><dt>Lunes a viernes</dt><dd data-c="hospedaje.habitaciones.2.tarifas.lun_vie" data-money>$169.000</dd></div>
+            <div><dt>Sábado y domingo</dt><dd data-c="hospedaje.habitaciones.2.tarifas.sab_dom" data-money>$179.000</dd></div>
+            <div><dt>Temporada alta</dt><dd data-c="hospedaje.habitaciones.2.tarifas.temporada_alta" data-money>$199.000</dd></div>
+          </dl>
+          <div class="rnota">Tarifa por persona.</div>
+          <a class="btn-room" href="#" data-wa data-msg="Hola, quiero consultar la habitación Múltiple en Selva del Río.">Consultar por WhatsApp</a>
+        </div>
+      </article>
+      <article class="room">
+        <img class="room-img" data-c="hospedaje.habitaciones.3.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt="">
+        <div class="room-b">
+          <h3 data-c="hospedaje.habitaciones.3.nombre">Múltiple con Jacuzzi</h3>
+          <p class="rdesc" data-c="hospedaje.habitaciones.3.descripcion">El espacio de la múltiple, con jacuzzi privado.</p>
+          <dl class="tarifas">
+            <div><dt>Lunes a viernes</dt><dd data-c="hospedaje.habitaciones.3.tarifas.lun_vie" data-money>$190.000</dd></div>
+            <div><dt>Sábado y domingo</dt><dd data-c="hospedaje.habitaciones.3.tarifas.sab_dom" data-money>$240.000</dd></div>
+            <div><dt>Temporada alta</dt><dd data-c="hospedaje.habitaciones.3.tarifas.temporada_alta" data-money>$260.000</dd></div>
+          </dl>
+          <div class="rnota">Tarifa por persona.</div>
+          <a class="btn-room" href="#" data-wa data-msg="Hola, quiero consultar la habitación Múltiple con Jacuzzi en Selva del Río.">Consultar por WhatsApp</a>
+        </div>
+      </article>
+    </div>
+    <div class="svideo" data-video-wrap style="display:none">
+      <h3>Conoce el alojamiento</h3>
+      <video data-cv="hospedaje.video" controls playsinline preload="none"></video>
+    </div>
+  </div>
+</section>
+
+<section class="dia pad" id="dia">
+  <div class="wrap">
+    <div class="grid">
+      <div class="dimg"><img data-c="dia_de_sol.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt="Día de sol en Selva del Río"></div>
+      <div>
+        <div class="eyebrow">Día de sol</div>
+        <h2 class="lead" data-c="dia_de_sol.titulo" style="margin-top:12px">Día de sol y piscina.</h2>
+        <p class="muted" data-c="dia_de_sol.descripcion" style="margin-top:16px">Pasa el día entre piscinas, naturaleza y buena comida, con el río de fondo.</p>
+        <ul class="serv">
+          <li data-c="dia_de_sol.servicios.0">Piscina para adultos</li>
+          <li data-c="dia_de_sol.servicios.1">Piscina para niños</li>
+          <li data-c="dia_de_sol.servicios.2">Zonas verdes</li>
+          <li data-c="dia_de_sol.servicios.3">Senderos naturales</li>
+          <li data-c="dia_de_sol.servicios.4">Restaurante</li>
+          <li data-c="dia_de_sol.servicios.5">Parqueadero</li>
+          <li data-c="dia_de_sol.servicios.6">Zona de hamacas</li>
+          <li data-c="dia_de_sol.servicios.7">Río</li>
+        </ul>
+      </div>
+    </div>
+    <div class="planes-dia">
+      <div class="pd"><h4 data-c="dia_de_sol.planes.0.nombre">Plan Básico</h4><p class="inc" data-c="dia_de_sol.planes.0.incluye">Acceso a piscinas y zonas comunes.</p><div class="row"><span>En semana</span><b data-c="dia_de_sol.planes.0.semana" data-money>$30.000</b></div><div class="row"><span>Fin de semana</span><b data-c="dia_de_sol.planes.0.finde" data-money>$40.000</b></div><div class="row"><span>Festivos</span><b data-c="dia_de_sol.planes.0.puente" data-money>$50.000</b></div></div>
+      <div class="pd"><h4 data-c="dia_de_sol.planes.1.nombre">Plan Plus</h4><p class="inc" data-c="dia_de_sol.planes.1.incluye">Piscinas más almuerzo.</p><div class="row"><span>En semana</span><b data-c="dia_de_sol.planes.1.semana" data-money>$60.000</b></div><div class="row"><span>Fin de semana</span><b data-c="dia_de_sol.planes.1.finde" data-money>$70.000</b></div><div class="row"><span>Festivos</span><b data-c="dia_de_sol.planes.1.puente" data-money>$80.000</b></div></div>
+      <div class="pd"><h4 data-c="dia_de_sol.planes.2.nombre">Plan Premium</h4><p class="inc" data-c="dia_de_sol.planes.2.incluye">Todo incluido.</p><div class="row"><span>En semana</span><b data-c="dia_de_sol.planes.2.semana" data-money>$90.000</b></div><div class="row"><span>Fin de semana</span><b data-c="dia_de_sol.planes.2.finde" data-money>$110.000</b></div><div class="row"><span>Festivos</span><b data-c="dia_de_sol.planes.2.puente" data-money>$130.000</b></div></div>
+    </div>
+    <div class="svideo" data-video-wrap style="display:none">
+      <h3>Mira el día de sol</h3>
+      <video data-cv="dia_de_sol.video" controls playsinline preload="none"></video>
+    </div>
+  </div>
+</section>
+
+<section class="pe pad" id="planes-especiales">
+  <div class="wrap">
+    <div class="eyebrow">Planes especiales</div>
+    <h2 class="lead" id="pe-titulo" style="margin-top:10px">Planes especiales</h2>
+    <p id="pe-subtitulo">Decoraciones, cumpleaños y sorpresas.</p>
+    <div class="pe-grid" id="pe-grid"></div>
+  </div>
+</section>
+
+<section class="promo pad">
+  <div class="wrap">
+    <div class="shead">
+      <div class="eyebrow">Promociones</div>
+      <h2 class="lead" data-c="promociones.titulo">Aprovecha la temporada.</h2>
+      <p data-c="promociones.subtitulo" style="color:#cfe0ca;margin-top:12px">Planes y descuentos de Selva del Río.</p>
+    </div>
+    <div class="promo-grid">
+      <div class="promo-card"><h3 data-c="promociones.items.0.titulo">Noche entre semana</h3><p data-c="promociones.items.0.texto">Descuento especial de lunes a jueves.</p></div>
+      <div class="promo-card"><h3 data-c="promociones.items.1.titulo">Grupos</h3><p data-c="promociones.items.1.texto">Tarifa especial para grupos grandes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="gal pad" id="galeria">
+  <div class="wrap">
+    <div class="shead" style="text-align:center;max-width:700px;margin:0 auto 10px">
+      <div class="eyebrow">Galería</div>
+      <h2 class="lead" data-c="galeria.titulo">Naturaleza en cada detalle.</h2>
+    </div>
+    <div class="gal-grid">
+      <figure class="big"><img data-c="galeria.fotos.0.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt=""></figure>
+      <figure><img data-c="galeria.fotos.1.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt=""></figure>
+      <figure class="tall"><img data-c="galeria.fotos.2.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt=""></figure>
+      <figure><img data-c="galeria.fotos.3.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt=""></figure>
+      <figure><img data-c="galeria.fotos.4.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt=""></figure>
+      <figure><img data-c="galeria.fotos.5.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt=""></figure>
+    </div>
+  </div>
+</section>
+
+<section class="ev pad">
+  <div class="wrap grid">
+    <div class="eimg"><img data-c="eventos.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt="Eventos en Selva del Río"></div>
+    <div>
+      <div class="eyebrow">Eventos</div>
+      <h2 class="lead" data-c="eventos.titulo" style="margin-top:12px">Celebra entre la naturaleza.</h2>
+      <p class="muted" data-c="eventos.descripcion" style="margin-top:16px">Reúne a tu familia, amigos o empresa. Cuéntanos la fecha y el número de invitados para preparar una cotización.</p>
+      <a class="btn btn-line" style="margin-top:22px" href="#" data-wa data-msg="Hola, quiero cotizar un evento en Selva del Río.">Solicitar cotización</a>
+    </div>
+  </div>
+</section>
+
+<section class="faq pad">
+  <div class="wrap">
+    <div class="shead"><div class="eyebrow">Preguntas frecuentes</div><h2 class="lead">Antes de tu visita.</h2></div>
+    <details open><summary data-c="preguntas.0.p">¿Aceptan mascotas?</summary><p data-c="preguntas.0.r">Escríbenos y te contamos las condiciones.</p></details>
+    <details><summary data-c="preguntas.1.p">¿Hay parqueadero?</summary><p data-c="preguntas.1.r">Sí, contamos con parqueadero.</p></details>
+    <details><summary data-c="preguntas.2.p">¿Incluye desayuno?</summary><p data-c="preguntas.2.r">Consulta según el plan.</p></details>
+    <details><summary data-c="preguntas.3.p">¿Hora de entrada y salida?</summary><p data-c="preguntas.3.r">Te confirmamos al reservar.</p></details>
+    <details><summary data-c="preguntas.4.p">¿Métodos de pago?</summary><p data-c="preguntas.4.r">Efectivo y transferencia.</p></details>
+    <details><summary data-c="preguntas.5.p">¿Cómo reservo?</summary><p data-c="preguntas.5.r">Por WhatsApp te ayudamos con fechas y tarifas.</p></details>
+  </div>
+</section>
+
+<section class="lleg pad" id="llegar">
+  <div class="wrap grid">
+    <div>
+      <div class="eyebrow">Cómo llegar</div>
+      <h2 class="lead" data-c="llegar.titulo" style="margin-top:12px">A 30 minutos de Medellín.</h2>
+      <div style="margin-top:20px">
+        <div class="irow"><b>Ubicación</b><span data-c="llegar.direccion">San Jerónimo, Antioquia</span></div>
+        <div class="irow"><b>En carro</b><span data-c="llegar.en_carro">~30 minutos por el Túnel de Occidente.</span></div>
+        <div class="irow"><b>En bus</b><span data-c="llegar.en_bus">Rutas hacia San Jerónimo desde la Terminal del Norte.</span></div>
+      </div>
+    </div>
+    <a class="mapbox" data-c="llegar.maps" data-href href="https://share.google/nBAcPVmTZqRjLROcF" target="_blank" rel="noopener"><span>Abrir en Google Maps →</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <div class="brand">Selva del Río<small>San Jerónimo · Antioquia</small></div>
+      <p style="max-width:280px;color:#9fb49c">Hotel boutique entre la naturaleza, a 30 minutos de Medellín.</p>
+    </div>
+    <div>
+      <strong style="color:#fff">Contacto</strong>
+      <a href="tel:+573016453385" data-c="contacto.telefono1" data-tel>+57 301 645 3385</a>
+      <a href="tel:+573016453385" data-c="contacto.telefono2" data-tel>+57 301 645 3385</a>
+      <a href="mailto:selvadelriosanjeronimo@gmail.com" data-c="contacto.correo" data-mail>selvadelriosanjeronimo@gmail.com</a>
+    </div>
+    <div>
+      <strong style="color:#fff">Redes</strong>
+      <a href="#" data-c="contacto.instagram" data-href target="_blank" rel="noopener">Instagram</a>
+      <a href="#" data-c="contacto.facebook" data-href target="_blank" rel="noopener">Facebook</a>
+      <a href="#" data-wa data-msg="Hola, quiero información de Selva del Río.">WhatsApp</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lb-overlay" id="lb">
+  <button class="lb-close" id="lb-close" aria-label="Cerrar">&#10005;</button>
+  <button class="lb-btn lb-prev" id="lb-prev" aria-label="Anterior">&#8249;</button>
+  <img class="lb-img" id="lb-img" alt="">
+  <video class="lb-img" id="lb-vid" controls playsinline style="display:none"></video>
+  <button class="lb-btn lb-next" id="lb-next" aria-label="Siguiente">&#8250;</button>
+  <div class="lb-dots" id="lb-dots"></div>
+</div>
+
+<a class="wa-float" id="wa-float" data-wa data-msg="Hola, quiero información de Selva del Río." href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+// Motor de contenido editable (Supabase) — Selva del Río
+let WHATSAPP='573016453385';
+/* ---- Carga de contenido desde Supabase (con respaldo incrustado) ---- */
+const SUPA_URL='https://xvklbkptoslebfwwvnhy.supabase.co';
+const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh2a2xia3B0b3NsZWJmd3d2bmh5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3OTg3MjQsImV4cCI6MjA5NDM3NDcyNH0.5zTaHUqHQH4CYslGhxb0VCAWkr5hei9FuT8YNn315Ag';
+function getPath(o,p){return p.split('.').reduce(function(a,k){return a==null?undefined:a[k];},o);}
+function fmtMoney(n){return '$'+Number(n).toLocaleString('es-CO');}
+function fill(d){
+  if(!d) return;
+  document.querySelectorAll('[data-c]').forEach(function(el){
+    var v=getPath(d, el.getAttribute('data-c'));
+    if(v==null||typeof v==='object') return;
+    if(el.hasAttribute('data-img')){ el.setAttribute('src', v); return; }
+    if(el.hasAttribute('data-href')){ el.setAttribute('href', v); return; }
+    if(el.hasAttribute('data-telhref')){ el.setAttribute('href','tel:'+String(v).replace(/[^\d+]/g,'')); return; }
+    if(el.hasAttribute('data-tel')){ var pre=el.getAttribute('data-prefix')||''; el.setAttribute('href','tel:'+String(v).replace(/[^\d+]/g,'')); el.textContent=pre+v; return; }
+    if(el.hasAttribute('data-mail')){ el.setAttribute('href','mailto:'+v); el.textContent=v; return; }
+    if(el.hasAttribute('data-money')){ el.textContent=fmtMoney(v); return; }
+    el.textContent=v;
+  });
+  var wa=getPath(d,'contacto.whatsapp'); if(wa){ WHATSAPP=String(wa); }
+  document.querySelectorAll('[data-wa]').forEach(function(el){
+    var msg=el.getAttribute('data-msg')||'';
+    el.setAttribute('href','https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg));
+  });
+  if(typeof actualizar==='function') actualizar();
+  try{ enhanceV2(d); }catch(e){ console.log('enhanceV2',e); }
+}
+
+/* ===== v2: carruseles, lightbox, planes especiales ===== */
+var _heroTimer=null,_heroVidWatch=null,_roomTimers=[],_diaTimer=null;
+function _imgs(arr,fb){ return (arr&&arr.length)?arr.slice():(fb?[fb]:[]); }
+function _gp(o,p){ return p.split('.').reduce(function(a,k){ return a==null?undefined:a[k]; },o); }
+/* Portada: reproduce el video y luego van pasando las fotos, en bucle */
+function heroMedia(videoUrl, fotos){
+  var base=document.querySelector('[data-c="portada.foto"]'); if(!base) return;
+  var cont=base.parentElement;
+  cont.querySelectorAll('.hero-extra,.hero-vid').forEach(function(e){e.remove();});
+  if(_heroTimer){clearTimeout(_heroTimer);_heroTimer=null;}
+  if(_heroVidWatch){clearTimeout(_heroVidWatch);_heroVidWatch=null;}
+  var anchor=base.nextSibling;
+  var slides=[];
+  if(videoUrl){
+    var vid=document.createElement('video');
+    vid.className='hero-vid'; vid.muted=true; vid.setAttribute('muted',''); vid.defaultMuted=true;
+    vid.playsInline=true; vid.setAttribute('playsinline',''); vid.preload='auto';
+    if(fotos.length) vid.poster=fotos[0];
+    vid.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease';
+    var sc=document.createElement('source'); sc.src=videoUrl; sc.type='video/mp4'; vid.appendChild(sc);
+    cont.insertBefore(vid, anchor); slides.push({el:vid,vid:true});
+  }
+  if(fotos.length){
+    base.style.transition='opacity 1s ease'; base.src=fotos[0]; base.style.opacity='0';
+    slides.push({el:base,vid:false});
+    for(var k=1;k<fotos.length;k++){
+      var l=base.cloneNode(false); l.className='hero-extra';
+      l.removeAttribute('data-c'); l.removeAttribute('data-img');
+      l.src=fotos[k]; l.style.opacity='0'; l.style.transition='opacity 1s ease';
+      cont.insertBefore(l, anchor); slides.push({el:l,vid:false});
+    }
+  }
+  if(!slides.length) return;
+  var idx=0;
+  function clearT(){ if(_heroTimer){clearTimeout(_heroTimer);_heroTimer=null;} if(_heroVidWatch){clearTimeout(_heroVidWatch);_heroVidWatch=null;} }
+  function next(){ idx=(idx+1)%slides.length; show(idx); }
+  function show(i){
+    idx=i;
+    slides.forEach(function(s,j){ s.el.style.opacity=j===i?'1':'0'; if(s.vid&&j!==i){ try{s.el.pause();}catch(e){} } });
+    clearT();
+    var s=slides[i];
+    if(s.vid){
+      s.el.onended=function(){ next(); };
+      s.el.onerror=function(){ if(slides.length>1) next(); };
+      if(slides.length<2){ s.el.loop=true; }
+      try{ s.el.currentTime=0; }catch(e){}
+      var pr=s.el.play(); if(pr&&pr.catch) pr.catch(function(){ if(slides.length>1) _heroTimer=setTimeout(next,5000); });
+      if(slides.length>1){ var dur=(s.el.duration&&isFinite(s.el.duration))?s.el.duration:26; _heroVidWatch=setTimeout(next,(dur+2)*1000); }
+    } else if(slides.length>1){
+      _heroTimer=setTimeout(next,5000);
+    }
+  }
+  show(0);
+}
+function _roomMedia(h){
+  var items=[];
+  _imgs(h.fotos, h.foto).forEach(function(u){ if(u) items.push({t:'img',src:u}); });
+  ((h&&h.videos)||[]).forEach(function(u){ if(u) items.push({t:'vid',src:u}); });
+  return items;
+}
+function roomsCarousel(d){
+  _roomTimers.forEach(function(t){clearInterval(t);}); _roomTimers=[];
+  var habs=(d.hospedaje&&d.hospedaje.habitaciones)||[];
+  for(var i=0;i<habs.length;i++){ (function(i){
+    var img=document.querySelector('[data-c="hospedaje.habitaciones.'+i+'.foto"]'); if(!img) return;
+    var items=_roomMedia(habs[i]); if(!items.length) return;
+    var fotos=items.filter(function(m){return m.t==='img';}).map(function(m){return m.src;});
+    if(fotos.length) img.src=fotos[0];
+    var media=img.parentElement;
+    if(!media.classList.contains('room-media')){
+      media=document.createElement('div'); media.className='room-media';
+      img.parentNode.insertBefore(media,img); media.appendChild(img);
+      var ver=document.createElement('div'); ver.className='room-ver'; ver.innerHTML='<span>Ver fotos</span>'; media.appendChild(ver);
+      var badge=document.createElement('div'); badge.className='room-count'; media.appendChild(badge);
+    }
+    var badge=media.querySelector('.room-count');
+    var hasVid=items.some(function(m){return m.t==='vid';});
+    badge.innerHTML=(hasVid?'\u25B6':'\uD83D\uDCF7')+' '+items.length;
+    badge.style.display=items.length>1?'flex':'none';
+    media.onclick=function(){ openLightbox(items,0); };
+    if(fotos.length>1){ var idx=0; var t=setInterval(function(){ idx=(idx+1)%fotos.length; img.src=fotos[idx]; },4000+i*700); _roomTimers.push(t); }
+  })(i); }
+}
+var _lb={items:[],idx:0};
+function _norm(arr){ return arr.map(function(m){ return (typeof m==='string')?{t:'img',src:m}:m; }); }
+function openLightbox(items,start){ items=_norm(items||[]); if(!items.length)return; _lb.items=items; _lb.idx=start||0; renderLb(); document.getElementById('lb').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeLightbox(){ var v=document.getElementById('lb-vid'); if(v){ try{v.pause();}catch(e){} } document.getElementById('lb').classList.remove('open'); document.body.style.overflow=''; }
+function lbMove(n){ _lb.idx=(_lb.idx+n+_lb.items.length)%_lb.items.length; renderLb(); }
+function renderLb(){
+  var it=_lb.items[_lb.idx]||{t:'img',src:''};
+  var img=document.getElementById('lb-img'), vid=document.getElementById('lb-vid');
+  if(it.t==='vid'){
+    img.style.display='none';
+    if(vid){ vid.style.display='block'; vid.src=it.src; try{vid.currentTime=0;}catch(e){} vid.play().catch(function(){}); }
+  } else {
+    if(vid){ try{vid.pause();}catch(e){} vid.style.display='none'; vid.removeAttribute('src'); }
+    img.style.display='block'; img.src=it.src;
+  }
+  document.getElementById('lb-dots').innerHTML=_lb.items.map(function(_,i){return '<div class="lb-dot'+(i===_lb.idx?' act':'')+'"></div>';}).join('');
+  var m=_lb.items.length>1;
+  document.getElementById('lb-prev').style.display=m?'flex':'none';
+  document.getElementById('lb-next').style.display=m?'flex':'none';
+}
+function wireLightbox(){
+  if(window._lbWired)return; window._lbWired=true;
+  document.getElementById('lb-close').onclick=closeLightbox;
+  document.getElementById('lb-prev').onclick=function(){lbMove(-1);};
+  document.getElementById('lb-next').onclick=function(){lbMove(1);};
+  document.getElementById('lb').addEventListener('click',function(e){ if(e.target.id==='lb') closeLightbox(); });
+  document.addEventListener('keydown',function(e){ var o=document.getElementById('lb'); if(!o.classList.contains('open'))return; if(e.key==='Escape')closeLightbox(); if(e.key==='ArrowLeft')lbMove(-1); if(e.key==='ArrowRight')lbMove(1); });
+  var sx=null,lb=document.getElementById('lb');
+  lb.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true});
+  lb.addEventListener('touchend',function(e){ if(sx===null)return; var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40) lbMove(dx<0?1:-1); sx=null; });
+}
+function renderPlanes(pe,wa){
+  var sec=document.getElementById('planes-especiales'); if(!sec)return;
+  var items=(pe&&pe.items)||[];
+  if(!items.length){ sec.style.display='none'; return; }
+  if(pe.titulo) document.getElementById('pe-titulo').textContent=pe.titulo;
+  var sub=document.getElementById('pe-subtitulo');
+  if(pe.subtitulo){ sub.textContent=pe.subtitulo; sub.style.display='block'; } else { sub.style.display='none'; }
+  document.getElementById('pe-grid').innerHTML=items.map(function(it){
+    var img=it.foto?'<img class="pe-img" src="'+it.foto+'" alt="">':'<div class="pe-emoji">\uD83C\uDF89</div>';
+    var precio=(it.precio&&Number(it.precio)>0)?'<div class="pe-precio">$'+Number(it.precio).toLocaleString("es-CO")+'</div>':'';
+    var msg=encodeURIComponent('Hola, quiero informacion del plan especial: '+(it.nombre||''));
+    return '<div class="pe-card">'+img+'<div class="pe-body"><h3 class="pe-nombre">'+(it.nombre||'')+'</h3><p class="pe-desc">'+(it.descripcion||'')+'</p>'+precio+'<a class="pe-btn" href="https://wa.me/'+wa+'?text='+msg+'" target="_blank" rel="noopener">Consultar por WhatsApp</a></div></div>';
+  }).join('');
+  sec.style.display='block';
+}
+function diaCarousel(d){
+  if(_diaTimer){ clearInterval(_diaTimer); _diaTimer=null; }
+  var img=document.querySelector('[data-c="dia_de_sol.foto"]'); if(!img) return;
+  var dd=d.dia_de_sol||{}; var fotos=_imgs(dd.fotos, dd.foto); if(!fotos.length) return;
+  img.src=fotos[0];
+  var media=img.parentElement;
+  if(!media.classList.contains('room-media')){
+    media=document.createElement('div'); media.className='room-media';
+    img.parentNode.insertBefore(media,img); media.appendChild(img);
+    var ver=document.createElement('div'); ver.className='room-ver'; ver.innerHTML='<span>Ver fotos</span>'; media.appendChild(ver);
+    var badge=document.createElement('div'); badge.className='room-count'; media.appendChild(badge);
+  }
+  var badge=media.querySelector('.room-count');
+  badge.innerHTML='\uD83D\uDCF7 '+fotos.length; badge.style.display=fotos.length>1?'flex':'none';
+  var items=fotos.map(function(u){ return {t:'img',src:u}; });
+  media.onclick=function(){ openLightbox(items,0); };
+  if(fotos.length>1){ var idx=0; _diaTimer=setInterval(function(){ idx=(idx+1)%fotos.length; img.src=fotos[idx]; },4500); }
+}
+function applySectionVideos(d){
+  document.querySelectorAll('[data-cv]').forEach(function(v){
+    var val=_gp(d, v.getAttribute('data-cv'));
+    var wrap=v.closest('[data-video-wrap]');
+    if(val){ var src=v.querySelector('source'); if(!src){ src=document.createElement('source'); src.type='video/mp4'; v.appendChild(src); } src.src=val; try{v.load();}catch(e){} if(wrap) wrap.style.display=''; }
+    else if(wrap){ wrap.style.display='none'; }
+  });
+}
+function enhanceV2(d){
+  if(!d)return;
+  wireLightbox();
+  var wa=(d.contacto&&d.contacto.whatsapp)||'573016453385';
+  var pv=(d.portada&&d.portada.video)||'';
+  heroMedia(pv, _imgs(d.portada&&d.portada.fotos, d.portada&&d.portada.foto));
+  roomsCarousel(d);
+  diaCarousel(d);
+  applySectionVideos(d);
+  renderPlanes(d.planes_especiales, wa);
+}
+
+fetch(SUPA_URL+'/rest/v1/paginas?slug=eq.selva&select=datos',{headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY}})
+  .then(function(r){return r.ok?r.json():Promise.reject(r.status);})
+  .then(function(rows){ if(rows&&rows[0]&&rows[0].datos) fill(rows[0].datos); })
+  .catch(function(){});
+
+</script>
+</body>
+</html>
