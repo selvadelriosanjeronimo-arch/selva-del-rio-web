@@ -86,6 +86,8 @@
   .rnota{font-size:12.5px;color:#9ec096;margin:-6px 0 14px}
   .btn-room{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:40px;font-weight:600;font-size:14px}
   .btn-room:hover{background:rgba(255,255,255,.1)}
+  .btn-fotos{background:var(--crema);border-color:var(--crema);color:var(--verde-hondo);margin-bottom:10px}.btn-fotos:hover{background:#fff}
+  .room-b h3 a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
   /* section video */
   .svideo{text-align:center;margin-top:60px}
   .svideo h3{font-size:clamp(24px,3vw,32px);margin-bottom:18px}
@@ -258,7 +260,7 @@
       <article class="room" id="doble-estandar">
         <img class="room-img" data-c="hospedaje.habitaciones.0.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt="">
         <div class="room-b">
-          <h3 data-c="hospedaje.habitaciones.0.nombre">Doble Estándar</h3>
+          <h3><a href="/habitaciones/doble-estandar" data-c="hospedaje.habitaciones.0.nombre">Doble Estándar</a></h3>
           <p class="rdesc" data-c="hospedaje.habitaciones.0.descripcion">Cómoda y acogedora, ideal para parejas.</p>
           <dl class="tarifas">
             <div><dt>Lunes a viernes</dt><dd data-c="hospedaje.habitaciones.0.tarifas.lun_vie" data-money>$299.000</dd></div>
@@ -266,13 +268,14 @@
             <div><dt>Temporada alta</dt><dd data-c="hospedaje.habitaciones.0.tarifas.temporada_alta" data-money>$420.000</dd></div>
           </dl>
           <div class="rnota">Tarifa por habitación.</div>
+          <a class="btn-room btn-fotos" href="/habitaciones/doble-estandar">Ver fotos y precios</a>
           <a class="btn-room" href="#" data-wa data-msg="Hola, quiero consultar la habitación Doble Estándar en Selva del Río.">Consultar por WhatsApp</a>
         </div>
       </article>
       <article class="room" id="premium-jacuzzi">
         <img class="room-img" data-c="hospedaje.habitaciones.1.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt="">
         <div class="room-b">
-          <h3 data-c="hospedaje.habitaciones.1.nombre">Premium con Jacuzzi</h3>
+          <h3><a href="/habitaciones/premium-jacuzzi" data-c="hospedaje.habitaciones.1.nombre">Premium con Jacuzzi</a></h3>
           <p class="rdesc" data-c="hospedaje.habitaciones.1.descripcion">La experiencia más completa, con jacuzzi privado.</p>
           <dl class="tarifas">
             <div><dt>Lunes a viernes</dt><dd data-c="hospedaje.habitaciones.1.tarifas.lun_vie" data-money>$389.000</dd></div>
@@ -280,13 +283,14 @@
             <div><dt>Temporada alta</dt><dd data-c="hospedaje.habitaciones.1.tarifas.temporada_alta" data-money>$520.000</dd></div>
           </dl>
           <div class="rnota">Tarifa por habitación.</div>
+          <a class="btn-room btn-fotos" href="/habitaciones/premium-jacuzzi">Ver fotos y precios</a>
           <a class="btn-room" href="#" data-wa data-msg="Hola, quiero consultar la habitación Premium con Jacuzzi en Selva del Río.">Consultar por WhatsApp</a>
         </div>
       </article>
       <article class="room" id="multiple">
         <img class="room-img" data-c="hospedaje.habitaciones.2.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt="">
         <div class="room-b">
-          <h3 data-c="hospedaje.habitaciones.2.nombre">Múltiple</h3>
+          <h3><a href="/habitaciones/multiple" data-c="hospedaje.habitaciones.2.nombre">Múltiple</a></h3>
           <p class="rdesc" data-c="hospedaje.habitaciones.2.descripcion">Más espacio, para familias y grupos.</p>
           <dl class="tarifas">
             <div><dt>Lunes a viernes</dt><dd data-c="hospedaje.habitaciones.2.tarifas.lun_vie" data-money>$169.000</dd></div>
@@ -294,13 +298,14 @@
             <div><dt>Temporada alta</dt><dd data-c="hospedaje.habitaciones.2.tarifas.temporada_alta" data-money>$199.000</dd></div>
           </dl>
           <div class="rnota">Tarifa por persona.</div>
+          <a class="btn-room btn-fotos" href="/habitaciones/multiple">Ver fotos y precios</a>
           <a class="btn-room" href="#" data-wa data-msg="Hola, quiero consultar la habitación Múltiple en Selva del Río.">Consultar por WhatsApp</a>
         </div>
       </article>
       <article class="room" id="multiple-jacuzzi">
         <img class="room-img" data-c="hospedaje.habitaciones.3.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt="">
         <div class="room-b">
-          <h3 data-c="hospedaje.habitaciones.3.nombre">Múltiple con Jacuzzi</h3>
+          <h3><a href="/habitaciones/multiple-jacuzzi" data-c="hospedaje.habitaciones.3.nombre">Múltiple con Jacuzzi</a></h3>
           <p class="rdesc" data-c="hospedaje.habitaciones.3.descripcion">El espacio de la múltiple, con jacuzzi privado.</p>
           <dl class="tarifas">
             <div><dt>Lunes a viernes</dt><dd data-c="hospedaje.habitaciones.3.tarifas.lun_vie" data-money>$190.000</dd></div>
@@ -308,6 +313,7 @@
             <div><dt>Temporada alta</dt><dd data-c="hospedaje.habitaciones.3.tarifas.temporada_alta" data-money>$260.000</dd></div>
           </dl>
           <div class="rnota">Tarifa por persona.</div>
+          <a class="btn-room btn-fotos" href="/habitaciones/multiple-jacuzzi">Ver fotos y precios</a>
           <a class="btn-room" href="#" data-wa data-msg="Hola, quiero consultar la habitación Múltiple con Jacuzzi en Selva del Río.">Consultar por WhatsApp</a>
         </div>
       </article>
@@ -577,7 +583,7 @@ function roomsCarousel(d){
     var hasVid=items.some(function(m){return m.t==='vid';});
     badge.innerHTML=(hasVid?'\u25B6':'\uD83D\uDCF7')+' '+items.length;
     badge.style.display=items.length>1?'flex':'none';
-    media.onclick=function(){ openLightbox(items,0); };
+    media.onclick=function(){ location.href=media.closest('.room').querySelector('h3 a').href; };
     if(fotos.length>1){ var idx=0; var t=setInterval(function(){ idx=(idx+1)%fotos.length; img.src=fotos[idx]; },4000+i*700); _roomTimers.push(t); }
   })(i); }
 }
