@@ -361,16 +361,17 @@
 
 <section class="ev pad">
   <div class="wrap grid">
-    <div class="eimg"><img data-c="eventos.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt="Eventos en Selva del Río"></div>
+    <div>
+      <div class="svideo" data-video-wrap style="display:none;margin-bottom:16px">
+        <video data-cv="eventos.video" controls playsinline preload="none"></video>
+      </div>
+      <div class="eimg"><img data-c="eventos.foto" data-img src="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27/%3E" alt="Eventos en Selva del Río"></div>
+    </div>
     <div>
       <div class="eyebrow">Eventos</div>
       <h2 class="lead" data-c="eventos.titulo" style="margin-top:12px">Celebra entre la naturaleza.</h2>
       <p class="muted" data-c="eventos.descripcion" style="margin-top:16px">Reúne a tu familia, amigos o empresa. Cuéntanos la fecha y el número de invitados para preparar una cotización.</p>
       <a class="btn btn-line" style="margin-top:22px" href="#" data-wa data-msg="Hola, quiero cotizar un evento en Selva del Río.">Solicitar cotización</a>
-      <div class="svideo" data-video-wrap style="display:none;margin-top:22px">
-        <h3>Mira nuestros eventos</h3>
-        <video data-cv="eventos.video" controls playsinline preload="none"></video>
-      </div>
     </div>
   </div>
 </section>
@@ -625,7 +626,10 @@ function diaCarousel(d){
 function eventosCarousel(d){
   if(_evTimer){ clearInterval(_evTimer); _evTimer=null; }
   var img=document.querySelector('[data-c="eventos.foto"]'); if(!img) return;
-  var ev=d.eventos||{}; var fotos=_imgs(ev.fotos, ev.foto); if(!fotos.length) return;
+  var ev=d.eventos||{}; var fotos=_imgs(ev.fotos, ev.foto);
+  var box=img.closest('.eimg');
+  if(!fotos.length){ if(box) box.style.display='none'; return; }
+  if(box) box.style.display='';
   img.src=fotos[0];
   var media=img.parentElement;
   if(!media.classList.contains('room-media')){
