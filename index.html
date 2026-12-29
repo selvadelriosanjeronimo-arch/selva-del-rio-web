@@ -443,6 +443,7 @@
       <strong style="color:#fff">Redes</strong>
       <a href="#" data-c="contacto.instagram" data-href target="_blank" rel="noopener">Instagram</a>
       <a href="#" data-c="contacto.facebook" data-href target="_blank" rel="noopener">Facebook</a>
+      <a href="#" data-c="contacto.tiktok" data-href target="_blank" rel="noopener" style="display:none">TikTok</a>
       <a href="#" data-wa data-msg="Hola, quiero información de Selva del Río.">WhatsApp</a>
     </div>
   </div>
@@ -709,6 +710,7 @@ function enhanceV2(d){
   eventosCarousel(d);
   galeriaRender(d);
   llegarFoto(d);
+  (function(){ var u=(d.contacto&&d.contacto.tiktok)||''; var on=u&&u.indexOf('data:')!==0; document.querySelectorAll('[data-c="contacto.tiktok"]').forEach(function(a){ a.style.display=on?'':'none'; }); })();
   applySectionVideos(d);
   renderPlanes(d.planes_especiales, wa);
   if(window.__cotizar) window.__cotizar();
