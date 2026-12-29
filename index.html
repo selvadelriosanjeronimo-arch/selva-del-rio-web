@@ -710,8 +710,12 @@ function enhanceV2(d){
   wireLightbox();
   var wa=(d.contacto&&d.contacto.whatsapp)||'573016453385';
   var pv=(d.portada&&d.portada.video)||'';
-  var pf=_imgs(d.portada&&d.portada.fotos, d.portada&&d.portada.foto).filter(function(u){ return u && u.indexOf('data:')!==0; });
-  if(!pf.length) pf=['img/portada-quebrada.jpg','img/portada-piscina.jpg'];
+  var _real=function(a,s){ return _imgs(a,s).filter(function(u){ return u && u.indexOf('data:')!==0; }); };
+  var pdFotos=_real(d.portada&&d.portada.fotos, d.portada&&d.portada.foto);
+  var pmFotos=_real(d.portada&&d.portada.fotos_movil);
+  var _def=['img/portada-quebrada.jpg','img/portada-piscina.jpg'];
+  var _mob=window.matchMedia&&window.matchMedia('(max-width:820px)').matches;
+  var pf=_mob ? (pmFotos.length?pmFotos:(pdFotos.length?pdFotos:_def)) : (pdFotos.length?pdFotos:_def);
   heroMedia(pv, pf);
   roomsCarousel(d);
   diaCarousel(d);
