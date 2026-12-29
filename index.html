@@ -367,6 +367,10 @@
       <h2 class="lead" data-c="eventos.titulo" style="margin-top:12px">Celebra entre la naturaleza.</h2>
       <p class="muted" data-c="eventos.descripcion" style="margin-top:16px">Reúne a tu familia, amigos o empresa. Cuéntanos la fecha y el número de invitados para preparar una cotización.</p>
       <a class="btn btn-line" style="margin-top:22px" href="#" data-wa data-msg="Hola, quiero cotizar un evento en Selva del Río.">Solicitar cotización</a>
+      <div class="svideo" data-video-wrap style="display:none;margin-top:22px">
+        <h3>Mira nuestros eventos</h3>
+        <video data-cv="eventos.video" controls playsinline preload="none"></video>
+      </div>
     </div>
   </div>
 </section>
@@ -639,7 +643,7 @@ function eventosCarousel(d){
 function galeriaRender(d){
   var grid=document.getElementById('galeria-fila'); if(!grid) return;
   var g=(d.galeria&&d.galeria.fotos)||[];
-  var fotos=g.filter(function(x){ return x && x.foto; });
+  var fotos=g.map(function(x){ return (typeof x==='string')?{foto:x,texto:''}:x; }).filter(function(x){ return x && x.foto; });
   if(!fotos.length) return;
   grid.innerHTML=fotos.map(function(x,i){
     var cls=(i%6===0)?' class="big"':((i%6===3)?' class="tall"':'');
