@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carta del restaurante · Selva del Río</title>
+<meta name="description" content="Carta del restaurante de Selva del Río, en San Jerónimo, Antioquia.">
+<link rel="canonical" href="https://www.selvadelrio.com/carta">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Carta del restaurante · Selva del Río">
+<meta property="og:description" content="Comidas y bebidas del restaurante de Selva del Río, en San Jerónimo, Antioquia.">
+<meta property="og:url" content="https://www.selvadelrio.com/carta">
+<meta property="og:image" content="https://www.selvadelrio.com/img/portada-piscina.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/habitaciones/habitacion.css">
+<style>
+  main{display:block;max-width:860px;padding:clamp(24px,4vw,44px) clamp(12px,4vw,40px) 72px}
+  .estado{color:var(--gris);font-size:17px;margin:14px 0 0}
+  .abrir{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:600;color:var(--verde);text-decoration:underline;text-underline-offset:4px}
+  #hojas{display:grid;gap:12px;margin:20px 0 28px}
+  #hojas canvas{display:block;width:100%;background:#fff;border-radius:6px;box-shadow:0 4px 18px rgba(18,55,38,.12)}
+</style>
+</head>
+<body>
+<header class="barra"><div><a class="marca" href="/">Selva del Río</a><a class="volver" href="/">Ir a la página</a></div></header>
+<main>
+  <h1>Carta del restaurante</h1>
+  <p class="estado" id="estado" role="status">Cargando la carta…</p>
+  <a class="abrir" id="abrir" target="_blank" rel="noopener" hidden>Abrir o descargar el PDF</a>
+  <div id="hojas"></div>
+  <a class="wa" id="wa" href="https://wa.me/573016453385" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+</main>
+<script src="/carta/carta.js"></script>
+</body>
+</html>
